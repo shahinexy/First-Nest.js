@@ -1,4 +1,16 @@
 import { Injectable } from '@nestjs/common';
+import { CreateOrderDto } from './dto/create-order.dto';
 
 @Injectable()
-export class OrderService {}
+export class OrderService {
+  create(createOrderDto: CreateOrderDto) {
+    return {
+      success: true,
+      data: createOrderDto,
+    };
+  }
+
+  getAll(query: string) {
+    return `Order Query: ${query}`;
+  }
+}
